@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Variables globales + estilos base pastel
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:            #f4f0fb;
+  --bg2:           #fdf4ff;
+  --white:         #ffffff;
+  --border:        #e2d9f3;
+
+  --primary:       #8b5cf6;
+  --primary-light: #c4b5fd;
+  --primary-dark:  #6d28d9;
+  --primary-soft:  #ede9fe;
+
+  --pink:          #f472b6;
+  --pink-soft:     #f5b9db;
+
+  --green:         #34d399;
+  --green-soft:    #d1fae5;
+
+  --yellow:        #fbbf24;
+  --yellow-soft:   #fef3c7;
+
+  --red:           #f87171;
+  --red-soft:      #fee2e2;
+  --red-dark:      #dc2626;
+
+  --txt:           #1e1b4b;
+  --txt2:          #6b7280;
+  --txt3:          #a1a1aa;
+
+  --s1: 0 1px 4px rgba(139,92,246,.08);
+  --s2: 0 4px 20px rgba(139,92,246,.13);
+  --s3: 0 8px 40px rgba(139,92,246,.18);
+
+  --r1: 8px;
+  --r2: 14px;
+  --r3: 20px;
+  --r4: 28px;
+
+  --t: all .2s ease;
+
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  color: var(--txt);
+  -webkit-font-smoothing: antialiased;
+}
+
+body { background: var(--bg); min-height: 100vh; }
+
+a { color: var(--pink); text-decoration: none; transition: var(--t); }
+a:hover { color: var(--pink-soft); }
+
+button { font-family: inherit; cursor: pointer; border: none; transition: var(--t); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+
+input, textarea, select { font-family: inherit; outline: none; transition: var(--t); }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 99px; }
+
+/* ── Animaciones ── */
+@keyframes fadeUp   { from { opacity:0; transform:translateY(16px) } to { opacity:1; transform:translateY(0) } }
+@keyframes fadeIn   { from { opacity:0 }                             to { opacity:1 } }
+@keyframes scaleIn  { from { opacity:0; transform:scale(.93) }       to { opacity:1; transform:scale(1) } }
+@keyframes slideR   { from { opacity:0; transform:translateX(24px) } to { opacity:1; transform:translateX(0) } }
+@keyframes spin     { to { transform:rotate(360deg) } }
+@keyframes pulse    { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+.anim-up    { animation: fadeUp  .35s ease both }
+.anim-in    { animation: fadeIn  .25s ease both }
+.anim-scale { animation: scaleIn .25s ease both }
+.anim-right { animation: slideR  .3s ease both }
